@@ -1,2 +1,2 @@
 # Kirana
-Scalar wiseper flow hackathon ..Kirana Project
+Scaler X WisprFlow Hackathon ..Kirana Project
