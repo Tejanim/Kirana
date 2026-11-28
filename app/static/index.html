@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KiranaVoice — Voice-to-Ledger &amp; Restock Co-Pilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-shell" role="application" aria-label="KiranaVoice Mobile Prototype">
+    <header class="top-bar">
+      <div>
+        <h1 class="brand-title">KiranaVoice</h1>
+        <p class="brand-sub">Voice Khata &amp; Restock Co-Pilot</p>
+      </div>
+      <label class="lang-wrap" for="langSelect">
+        <span class="sr-only">Language</span>
+        <select id="langSelect" aria-label="Select Language">
+          <option value="hinglish" selected>Hinglish</option>
+          <option value="english">English</option>
+          <option value="hindi">हिन्दी</option>
+          <option value="tamil">தமிழ்</option>
+          <option value="marathi">मराठी</option>
+        </select>
+      </label>
+    </header>
+
+    <main id="mainContent" class="main-content">
+      <section id="tab-home" class="tab-panel active" aria-label="Home">
+        <div class="mic-card">
+          <button id="micBtn" class="mic-btn" type="button" aria-pressed="false">
+            <span class="mic-icon" aria-hidden="true">🎤</span>
+            <span id="micLabel">Tap to Speak</span>
+          </button>
+          <p id="micStatus" class="mic-status">Ready · 1.5s silence auto-stop</p>
+          <div class="meter-row">
+            <span>Noise / Audio Level</span>
+            <div class="meter-track"><div id="audioMeterFill" class="meter-fill"></div></div>
+          </div>
+          <p id="liveTranscript" class="transcript-box">
+            Bolne ke liye mic dabaiye ya niche demo chip select kijiye.
+          </p>
+        </div>
+
+        <div class="chips-group">
+          <p class="section-label">Demo Voice Chips (No Mic Needed)</p>
+          <div class="chips-grid">
+            <button class="chip-btn" type="button" data-demo="hinglish">Hinglish Udhar + Sale</button>
+            <button class="chip-btn" type="button" data-demo="tamil">Tamil / Tanglish Entry</button>
+            <button class="chip-btn" type="button" data-demo="marathi">Marathi Khata Entry</button>
+            <button class="chip-btn" type="button" data-demo="restock">Restock &amp; Hisaab</button>
+          </div>
+        </div>
+
+        <div class="fallback-row">
+          <input
+            id="textFallbackInput"
+            type="text"
+            placeholder="Type utterance (e.g., Ramesh ko 450 udhar, 12 Fortune tel)..."
+          />
+          <button id="parseTextBtn" class="btn-secondary" type="button">Parse</button>
+        </div>
+
+        <div id="confirmArea"></div>
+
+        <div class="card">
+          <h2 class="section-title">Recent Activity</h2>
+          <ul id="recentActivityList" class="simple-list"></ul>
+        </div>
+      </section>
+
+      <section id="tab-khata" class="tab-panel" aria-label="Khata">
+        <div class="card">
+          <h2 class="section-title">Customer Khata (₹)</h2>
+          <ul id="khataList" class="simple-list"></ul>
+        </div>
+      </section>
+
+      <section id="tab-stock" class="tab-panel" aria-label="Stock">
+        <div class="card">
+          <h2 class="section-title">Inventory &amp; Reorder Alerts</h2>
+          <ul id="stockList" class="simple-list"></ul>
+        </div>
+      </section>
+
+      <section id="tab-summary" class="tab-panel" aria-label="Summary">
+        <div id="summaryCard" class="card"></div>
+      </section>
+    </main>
+
+    <div id="undoToast" class="undo-toast hidden" role="status" aria-live="polite">
+      <span id="undoText">Saved.</span>
+      <button id="undoBtn" type="button">Undo</button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <button class="nav-btn active" type="button" data-tab="home">Home</button>
+      <button class="nav-btn" type="button" data-tab="khata">Khata</button>
+      <button class="nav-btn" type="button" data-tab="stock">Stock</button>
+      <button class="nav-btn" type="button" data-tab="summary">Summary</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
