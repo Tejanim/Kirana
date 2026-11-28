@@ -1,0 +1,10 @@
+kiranavoice/
+├── app/
+│   ├── server.py
+│   └── static/
+│       ├── index.html
+│       ├── styles.css
+│       └── app.js
+├── Dockerfile
+├── docker-compose.yml
+└── .env.example
